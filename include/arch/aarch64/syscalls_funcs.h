@@ -35,3 +35,63 @@ static inline seL4_Word seL4_BenchmarkFinalizeLog(void)
 
     return (seL4_Word) index_ret;
 }
+
+static inline seL4_Error seL4_TraceArm(void)
+{
+    seL4_Word unused0 = 0;
+    seL4_Word unused1 = 0;
+    seL4_Word unused2 = 0;
+    seL4_Word unused3 = 0;
+    seL4_Word unused4 = 0;
+    seL4_Word ret = 0;
+
+    arm_sys_send_recv(seL4_SysTraceArm, 0, &ret, 0, &unused0, &unused1, &unused2, &unused3, &unused4, 0);
+
+    return (seL4_Error)ret;
+}
+
+static inline seL4_Error seL4_TraceDump(void)
+{
+    seL4_Word unused0 = 0;
+    seL4_Word unused1 = 0;
+    seL4_Word unused2 = 0;
+    seL4_Word unused3 = 0;
+    seL4_Word unused4 = 0;
+    seL4_Word ret = 0;
+
+    arm_sys_send_recv(seL4_SysTraceDump, 0, &ret, 0, &unused0, &unused1, &unused2, &unused3, &unused4, 0);
+
+    return (seL4_Error)ret;
+}
+
+static inline seL4_Error seL4_TraceSetEventMaskWord(seL4_Word mask_word_index, seL4_Word mask_word_value)
+{
+    seL4_Word info = 0;
+    seL4_Word mr0 = mask_word_value;
+    seL4_Word mr1 = 0;
+    seL4_Word mr2 = 0;
+    seL4_Word mr3 = 0;
+    seL4_Word ret = 0;
+
+    arm_sys_send_recv(seL4_SysTraceSetEventMaskWord, mask_word_index, &ret, 0, &info, &mr0, &mr1, &mr2, &mr3, 0);
+
+    return (seL4_Error)ret;
+}
+
+static inline seL4_Error seL4_TraceGetEventMaskWord(seL4_Word mask_word_index, seL4_Word *mask_word_value)
+{
+    seL4_Word info = 0;
+    seL4_Word mr0 = 0;
+    seL4_Word mr1 = 0;
+    seL4_Word mr2 = 0;
+    seL4_Word mr3 = 0;
+    seL4_Word ret = 0;
+
+    arm_sys_send_recv(seL4_SysTraceGetEventMaskWord, mask_word_index, &ret, 0, &info, &mr0, &mr1, &mr2, &mr3, 0);
+
+    if (mask_word_value) {
+        *mask_word_value = mr0;
+    }
+
+    return (seL4_Error)ret;
+}

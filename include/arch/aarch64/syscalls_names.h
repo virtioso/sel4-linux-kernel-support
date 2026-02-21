@@ -42,4 +42,8 @@ typedef enum {
        seL4_SysX86DangerousRDMSR = -27,
        seL4_SysVMEnter = -28,
        seL4_SysSetTLSBase = -29,
+       seL4_SysTraceArm = -30,
+       seL4_SysTraceDump = -31,
+       seL4_SysTraceSetEventMaskWord = -32,
+       seL4_SysTraceGetEventMaskWord = -33,
 } seL4_Syscall_ID;
